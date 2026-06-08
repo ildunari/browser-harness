@@ -296,7 +296,7 @@ def current_tab():
     return {"targetId": r["targetId"], "url": r["url"], "title": r["title"]}
 
 def _mark_tab():
-    """Prepend horse emoji to tab title so the user can see which tab the agent controls."""
+    """Prepend 🐴 to tab title so the user can see which tab the agent controls."""
     try: cdp("Runtime.evaluate", expression="if(!document.title.startsWith('\U0001F434'))document.title='\U0001F434 '+document.title")
     except Exception: pass
 
@@ -304,7 +304,7 @@ def switch_tab(target):
     # Accept either a raw targetId string or the dict returned by current_tab() / list_tabs(),
     # so `switch_tab(current_tab())` works without a manual ["targetId"] dance.
     target_id = target.get("targetId") if isinstance(target, dict) else target
-    # Unmark old tab. Horse emoji is a surrogate pair in JS UTF-16 strings (2 code units),
+    # Unmark old tab. 🐴 is a surrogate pair in JS UTF-16 strings (2 code units),
     # plus the trailing space = 3 code units, so slice(3) cleanly removes the prefix.
     try: cdp("Runtime.evaluate", expression="if(document.title.startsWith('\U0001F434 '))document.title=document.title.slice(3)")
     except Exception: pass
@@ -314,7 +314,28 @@ def switch_tab(target):
     _mark_tab()
     return sid
 
+# Configurable tab limit. Set BH_MAX_TABS=0 or unset to disable.
+_MAX_TABS = int(os.environ.get("BH_MAX_TABS", "5"))
+
+def _tab_count():
+    """Count real (non-internal) page tabs."""
+    return len(list_tabs(include_chrome=False))
+
 def new_tab(url="about:blank"):
+    # Enforce tab limit before creating anything.
+    if _MAX_TABS > 0:
+        current = _tab_count()
+        if current >= _MAX_TABS:
+            tabs = list_tabs(include_chrome=False)
+            tab_list = ", ".join(
+                f"{i+1}. [{t.get('title', '?')[:40]}]({t.get('url', '?')[:60]})"
+                for i, t in enumerate(tabs)
+            )
+            raise RuntimeError(
+                f"Tab limit reached ({current}/{_MAX_TABS}). "
+                f"Reuse an existing tab with goto_url() or switch_tab() instead. "
+                f"Open tabs:\n{tab_list}"
+            )
     # Always create blank, then goto: passing url to createTarget races with
     # attach, so the brief about:blank is "complete" by the time the caller
     # polls and wait_for_load() returns before navigation actually starts.
@@ -323,15 +344,6 @@ def new_tab(url="about:blank"):
     if url != "about:blank":
         goto_url(url)
     return tid
-
-def close_tab(target=None):
-    """Close a tab. If `target` is omitted, closes the currently attached tab.
-    Accepts a raw targetId string or a dict from list_tabs()/current_tab()."""
-    target_id = target.get("targetId") if isinstance(target, dict) else target
-    if target_id is None:
-        target_id = current_tab()["targetId"]
-    cdp("Target.closeTarget", targetId=target_id)
-
 
 def ensure_real_tab():
     """Switch to a real user tab if current is chrome:// / internal / stale."""

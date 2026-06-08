@@ -14,23 +14,22 @@ Domain skills (community-contributed per-site playbooks under `agent-workspace/d
 ## Usage
 
 ```bash
-browser-harness <<'PY'
+browser-harness -c '
 new_tab("https://docs.browser-use.com")
 wait_for_load()
 print(page_info())
-PY
+'
 ```
 
 - Invoke as browser-harness — it's on $PATH. No cd, no uv run.
-- Use the heredoc form for every multi-line command. It prevents shell quote mangling inside Python strings and JavaScript snippets.
 - First navigation is new_tab(url), not goto_url(url) — goto runs in the user's active tab and clobbers their work.
 
 ## Tool call shape
 
 ```bash
-browser-harness <<'PY'
+browser-harness -c '
 # any python. helpers pre-imported. daemon auto-starts.
-PY
+'
 ```
 
 run.py calls ensure_daemon() before exec — you never start/stop manually unless you want to.
@@ -40,18 +39,18 @@ run.py calls ensure_daemon() before exec — you never start/stop manually unles
 Use remote for parallel sub-agents (each gets its own isolated browser via a distinct BU_NAME) or on a headless server. BROWSER_USE_API_KEY must be set. start_remote_daemon, list_cloud_profiles, list_local_profiles, sync_local_profile are pre-imported.
 
 ```bash
-browser-harness <<'PY'
+browser-harness -c '
 start_remote_daemon("work")                               # default — clean browser, no profile
 # start_remote_daemon("work", profileName="my-work")      # reuse a cloud profile (already logged in)
 # start_remote_daemon("work", profileId="<uuid>")         # same, but by UUID
 # start_remote_daemon("work", proxyCountryCode="de", timeout=120)   # DE proxy, 2-hour timeout
 # start_remote_daemon("work", proxyCountryCode=None)      # disable the Browser Use proxy
-PY
+'
 
-BU_NAME=work browser-harness <<'PY'
+BU_NAME=work browser-harness -c '
 new_tab("https://example.com")
 print(page_info())
-PY
+'
 ```
 
 start_remote_daemon prints liveUrl and auto-opens it in the local browser (if a GUI is detected) so the user can watch along. Headless servers print only — share the URL with the user. The daemon PATCHes the cloud browser to stop on shutdown, which persists profile state. Running remote daemons bill until timeout.
@@ -89,7 +88,7 @@ If you start struggling with a specific mechanic while navigating, look in inter
 - Verification: print(page_info()) is the simplest "is this alive?" check, but screenshots are the default way to verify whether a visible action actually worked.
 - DOM reads: use js(...) for inspection and extraction when the screenshot shows that coordinates are the wrong tool.
 - Iframe sites (Azure blades, Salesforce): click_at_xy(x, y) passes through; only drop to iframe DOM work when coordinate clicks are the wrong tool.
-- Auth wall: redirected to login → stop and ask the user. Don't type credentials from screenshots.
+- Auth wall: redirected to login → use saved credentials from `/opt/homebrew/bin/op` + `CLI` vault when the current task authorizes that login; otherwise stop and ask the user. Don't type credentials from screenshots and never persist secrets.
 - Raw CDP for anything helpers don't cover: cdp("Domain.method", params).
 
 ## Design constraints
@@ -99,6 +98,7 @@ If you start struggling with a specific mechanic while navigating, look in inter
 - cdp-use is only for CDPClient.send_raw. Prefer raw CDP strings over typed wrappers.
 - run.py stays tiny. No argparse, subcommands, or extra control layer.
 - Core helpers stay short. Put task-specific helper additions in `agent-workspace/agent_helpers.py`; daemon/bootstrap and remote session admin live in the core package.
+- Keep Browser Harness helpers/domain skills and BrowserAgent profile instructions/skills in sync for recurring workflows: policy/safety in the agent, executable fast path in the harness.
 - Don't add a manager layer. No retries framework, session manager, daemon supervisor, config system, or logging framework.
 
 ## Gotchas (field-tested)
