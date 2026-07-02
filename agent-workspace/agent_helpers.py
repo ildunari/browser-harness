@@ -11,6 +11,7 @@ import shlex
 import subprocess
 from pathlib import Path
 from datetime import datetime
+from typing import Any
 
 
 def artifact_name(domain: str, label: str, ext: str) -> str:
@@ -313,7 +314,7 @@ def _get_helpers():
                 "goto_url", "new_tab", "switch_tab", "page_info", "js",
                 "scroll", "click_at_xy", "type_text", "wait", "wait_for_load",
                 "capture_screenshot", "press_key", "close_tab", "cdp",
-                "ensure_real_tab",
+                "ensure_real_tab", "list_tabs", "current_tab",
             )
             for name in helper_names:
                 if name in frame_globals:
@@ -1681,6 +1682,117 @@ def lpsg_download_image(url: str, output_path: str, cookies: str | None = None) 
     file_check = _sp.run(["file", output_path], capture_output=True, text=True)
     ftype = file_check.stdout.lower()
     return "image data" in ftype or "jpeg" in ftype or "png" in ftype or "gif" in ftype
+
+
+# ---------------------------------------------------------------------------
+# Google Maps helpers — place panel, popular-times/live-busyness text
+# ---------------------------------------------------------------------------
+
+
+def _google_maps_query_url(query: str) -> str:
+    """Build a Google Maps search URL for a place/location query."""
+    from urllib.parse import quote_plus
+    return "https://www.google.com/maps/search/?api=1&query=" + quote_plus(query)
+
+
+def _google_maps_extract_busyness_text(text: str) -> dict:
+    """Extract human-readable Google Maps busyness/popular-times signals from visible text."""
+    clean = re.sub(r"[ \t]+", " ", text or "")
+    lines = [line.strip() for line in clean.splitlines() if line.strip()]
+    joined = "\n".join(lines)
+    live_lines = [
+        line for line in lines
+        if re.search(r"\bLive\b|busier than usual|as busy as it gets|not too busy|less busy than usual", line, re.I)
+    ]
+    popular_index = next((i for i, line in enumerate(lines) if "Popular times" in line), None)
+    popular_block = lines[popular_index:popular_index + 30] if popular_index is not None else []
+    hour_ticks = [line for line in lines if re.fullmatch(r"(?:[1-9]|1[0-2])\s?(?:AM|PM)", line, re.I)]
+    return {
+        "visible_live_lines": live_lines,
+        "popular_times_visible": popular_index is not None,
+        "popular_times_block": popular_block,
+        "popular_times_hour_ticks": hour_ticks,
+        "contains_busyness_text": bool(live_lines or popular_block),
+        "text_excerpt": joined[:4000],
+    }
+
+
+def google_maps_place_panel(query: str, wait_seconds: float = 8.0, screenshot_path: str | None = None, reuse_tab: bool = True) -> dict:
+    """Open Google Maps in Browser Harness and extract visible place/busyness text.
+
+    This uses Kosta's signed-in automation browser when available. Google does not
+    expose Popular times / live busyness through the official Places API, and the
+    web page sometimes withholds that section behind a "limited view". The return
+    value therefore reports both the extracted signals and whether Google withheld
+    the visible popular-times panel.
+
+    Args:
+        query: Place or area query, e.g. "Narragansett Town Beach".
+        wait_seconds: Time to wait after navigation for Maps hydration.
+        screenshot_path: Optional PNG path for visual evidence.
+        reuse_tab: Reuse an existing automation tab to avoid the harness tab cap.
+
+    Returns:
+        Dict with url/title, signed-in hint, visible text excerpt, busyness lines,
+        limited_view flag, and optional screenshot path.
+    """
+    h: Any = _get_helpers()
+    url = _google_maps_query_url(query)
+
+    if reuse_tab:
+        try:
+            tabs = h.list_tabs(include_chrome=False)
+            if tabs:
+                h.switch_tab(tabs[-1])
+                h.goto_url(url)
+            else:
+                h.new_tab(url)
+        except Exception:
+            h.goto_url(url)
+    else:
+        h.new_tab(url)
+
+    h.wait_for_load()
+    h.wait(wait_seconds)
+    info = h.page_info()
+    text = h.js("document.body.innerText || ''") or ""
+    html_probe = h.js(r"""
+(() => {
+  const html = document.documentElement.innerHTML || '';
+  const needles = ['Popular times','Live:','Busier than usual','busier than usual','less busy than usual','as busy as it gets'];
+  const hits = {};
+  for (const n of needles) hits[n] = html.indexOf(n) >= 0;
+  return hits;
+})()
+""") or {}
+    busyness = _google_maps_extract_busyness_text(text)
+    account = h.js(r"""
+(() => {
+  const s = document.body.innerText || '';
+  const account = Array.from(document.querySelectorAll('[aria-label]')).map(e => e.getAttribute('aria-label') || '').find(v => v.includes('Google Account')) || '';
+  return account || (s.includes('Your Maps history') ? 'signed-in Google Maps UI visible' : null);
+})()
+""")
+    screenshot = None
+    if screenshot_path:
+        try:
+            screenshot = h.capture_screenshot(screenshot_path)
+        except Exception as exc:
+            screenshot = "ERROR: " + repr(exc)
+
+    return {
+        "query": query,
+        "url": info.get("url"),
+        "title": info.get("title"),
+        "signed_in_hint": account,
+        "limited_view": "limited view of Google Maps" in text,
+        "visible_text_has_popular_times": busyness["popular_times_visible"],
+        "visible_text_has_live_busyness": bool(busyness["visible_live_lines"]),
+        "html_string_hits": html_probe,
+        "busyness": busyness,
+        "screenshot": screenshot,
+    }
+
 
 
 def lpsg_screenshot_thread(url: str, output_dir: str, max_pages: int | None = None) -> list[str]:

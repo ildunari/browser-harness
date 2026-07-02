@@ -38,6 +38,7 @@ Current helper groups:
 - `discord_*` — Discord auth check, server listing, and channel reading.
 - `telegram_*` — Telegram Web open/state/search/open chat/read/draft/send/new-menu/command-center helpers.
 - `docs_*` — navigate/search/extract code/list configured documentation sites.
+- `google_maps_*` — Google Maps place-panel extraction for signed-in browser lookups, including explicit detection of visible Popular times/live busyness text and Google Maps limited-view withholding.
 - `lpsg_*` — LPSG/XenForo auth, login, thread scrape, photo filtering, cookie retrieval, image download, and screenshot capture.
 
 ## Domain skills
