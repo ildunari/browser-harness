@@ -1,0 +1,14 @@
+WROTE /var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-9-9.zIqayJ/results-browser-agent-ralph-tasks9-9-20260506-143953.json
+{
+  "wrote": "/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T/smoke10-browser-agent-ralph-9-9.zIqayJ/results-browser-agent-ralph-tasks9-9-20260506-143953.json",
+  "tasks": [
+    "optimistic-ui-conflict"
+  ]
+}
+{
+  "ok": true,
+  "tasks_checked": 1
+}
+RESULT_JSON=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-9-9.zIqayJ/results-browser-agent-ralph-tasks9-9-20260506-143953.json
+RAW_LOG=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-9-9.zIqayJ/results-browser-agent-ralph-tasks9-9-20260506-143953.raw.txt
+EVENTS_JSON=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-9-9.zIqayJ/events-browser-agent-ralph-tasks9-9-20260506-143953.json

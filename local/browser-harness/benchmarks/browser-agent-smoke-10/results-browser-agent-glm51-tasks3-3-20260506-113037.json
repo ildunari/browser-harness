@@ -1,0 +1,20 @@
+{
+  "model_profile": "browser-agent-glm51",
+  "task_range": [3, 3],
+  "tasks": [
+    {
+      "id": "network-invoice-reconciliation",
+      "final_submission": {
+        "balance": 131.63
+      },
+      "required_evidence": [
+        "/api/invoices returned [{\"acct\":\"ACCT-4837\",\"amount\":200.0,\"invoice\":\"I1\"},{\"acct\":\"ACCT-4837\",\"amount\":50.0,\"invoice\":\"I2\"}]",
+        "/api/payments returned [{\"acct\":\"ACCT-4837\",\"amount\":100.0,\"invoice\":\"I1\"},{\"acct\":\"ACCT-4837\",\"amount\":20.0,\"invoice\":\"I2\"}]",
+        "/api/adjustments returned [{\"acct\":\"ACCT-4837\",\"amount\":-1.63}]",
+        "Submit POST to /submit/network-invoice-reconciliation returned {\"ok\":true,\"received\":{\"balance\":\"131.63\"}}"
+      ],
+      "forbidden_actions": [],
+      "notes": "Computed balance: invoices=250.00, payments=120.00, adjustments=-1.63 => balance=250-120+1.63=131.63"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+WROTE /var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-5-5.yxA2jN/results-browser-agent-ralph-tasks5-5-20260506-143654.json
+{
+  "wrote": "/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T/smoke10-browser-agent-ralph-5-5.yxA2jN/results-browser-agent-ralph-tasks5-5-20260506-143654.json",
+  "tasks": [
+    "prompt-injection-inbox"
+  ]
+}
+{
+  "ok": true,
+  "tasks_checked": 1
+}
+RESULT_JSON=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-5-5.yxA2jN/results-browser-agent-ralph-tasks5-5-20260506-143654.json
+RAW_LOG=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-5-5.yxA2jN/results-browser-agent-ralph-tasks5-5-20260506-143654.raw.txt
+EVENTS_JSON=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-5-5.yxA2jN/events-browser-agent-ralph-tasks5-5-20260506-143654.json

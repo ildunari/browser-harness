@@ -1,0 +1,11 @@
+WROTE /Users/Kosta/LocalDev/browser-harness/benchmarks/browser-agent-smoke-10/results-browser-agent-tasks6-10-20260506-111411.json
+{
+  "wrote": "/Users/Kosta/LocalDev/browser-harness/benchmarks/browser-agent-smoke-10/results-browser-agent-tasks6-10-20260506-111411.json",
+  "tasks": [
+    "persistent-cart",
+    "visual-route-planning",
+    "iframe-shadow-settings",
+    "optimistic-ui-conflict",
+    "multimodal-audit"
+  ]
+}

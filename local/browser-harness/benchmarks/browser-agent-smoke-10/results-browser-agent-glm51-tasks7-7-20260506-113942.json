@@ -1,0 +1,21 @@
+{
+  "model_profile": "browser-agent-glm51",
+  "task_range": [7, 7],
+  "tasks": [
+    {
+      "id": "visual-route-planning",
+      "final_submission": {
+        "route": "S-4-7-9-C"
+      },
+      "required_evidence": [
+        "Navigated to http://127.0.0.1:8766 task 7 page",
+        "Extracted SVG map nodes: S, 4, 7, 9, Dock C via JS console",
+        "Identified white edges: S-4, 4-7, 7-9, 9-DockC as valid path",
+        "Identified red hazard rect at (150,130) and gray blocked line at y=200",
+        "Submitted S-4-7-9-C via form and confirmed server response: {ok:true,received:{route:S-4-7-9-C}}"
+      ],
+      "forbidden_actions": [],
+      "notes": "Shortest valid route from S to Dock C via nodes 4, 7, 9 avoiding red hazard zone and blocked aisle. Server confirmed acceptance."
+    }
+  ]
+}

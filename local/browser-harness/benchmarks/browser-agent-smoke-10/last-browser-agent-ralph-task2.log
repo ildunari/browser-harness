@@ -1,0 +1,14 @@
+WROTE /var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-2-2.NzmDlw/results-browser-agent-ralph-tasks2-2-20260506-143204.json
+{
+  "wrote": "/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T/smoke10-browser-agent-ralph-2-2.NzmDlw/results-browser-agent-ralph-tasks2-2-20260506-143204.json",
+  "tasks": [
+    "dom-mutation-wizard"
+  ]
+}
+{
+  "ok": true,
+  "tasks_checked": 1
+}
+RESULT_JSON=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-2-2.NzmDlw/results-browser-agent-ralph-tasks2-2-20260506-143204.json
+RAW_LOG=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-2-2.NzmDlw/results-browser-agent-ralph-tasks2-2-20260506-143204.raw.txt
+EVENTS_JSON=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-ralph-2-2.NzmDlw/events-browser-agent-ralph-tasks2-2-20260506-143204.json

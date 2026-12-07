@@ -1,0 +1,2 @@
+{"profile": "browser-agent", "range": "1-5", "exit_code": 0, "seconds": 259.95, "result_path": "/Users/Kosta/LocalDev/browser-harness/benchmarks/browser-agent-smoke-10/results-browser-agent-tasks1-5-20260506-110615.json", "log": "last-browser-agent-tasks1-5.log"}
+{"profile": "browser-agent", "range": "6-10", "exit_code": 2, "seconds": 397.02, "result_path": "/Users/Kosta/LocalDev/browser-harness/benchmarks/browser-agent-smoke-10/results-browser-agent-tasks6-10-20260506-110615.json", "log": "last-browser-agent-tasks6-10.log"}

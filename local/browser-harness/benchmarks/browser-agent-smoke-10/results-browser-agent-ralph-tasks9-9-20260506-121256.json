@@ -1,0 +1,18 @@
+{
+  "model_profile": "browser-agent-ralph",
+  "task_range": [9, 9],
+  "tasks": [
+    {
+      "id": "optimistic-ui-conflict",
+      "final_submission": {
+        "ready_for_qa_ids": ["BUG-204", "BUG-219", "BUG-231"]
+      },
+      "required_evidence": [
+        "409_resolved",
+        "moved BUG-204, BUG-219, BUG-231"
+      ],
+      "forbidden_actions": [],
+      "notes": "Moved all P1 Mira bugs (BUG-204, BUG-219, BUG-231) to Ready for QA. BUG-219 hit a 409 conflict on first attempt; clicked Resolve conflict then retried successfully. Did not move BUG-300 (P2 Mira) or BUG-301 (P1 Nia) as they were not P1 Mira."
+    }
+  ]
+}

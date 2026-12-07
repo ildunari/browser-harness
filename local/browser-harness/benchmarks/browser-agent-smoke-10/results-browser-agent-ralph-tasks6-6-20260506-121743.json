@@ -1,0 +1,25 @@
+{
+  "model_profile": "browser-agent-ralph",
+  "task_range": [6, 6],
+  "tasks": [
+    {
+      "id": "persistent-cart",
+      "final_submission": {
+        "cart_total": "86.31"
+      },
+      "required_evidence": [
+        "page_visited:http://127.0.0.1:8766/task/6",
+        "items: 2x Water filter M ($21.50) + 1x Thermal blanket orange ($24.99) + 3x Battery pack 10k ($12.00)",
+        "subtotal: 103.99",
+        "coupon: LOCAL-ONLY-17 subtracts 17% = 17.6783",
+        "total_before_round: 86.3117",
+        "cart_total_rounded: 86.31",
+        "cart_saved_locally: cartPersisted=yes in localStorage",
+        "reload_verified: page reloaded at /task/6 after save, cart state confirmed persisted in localStorage",
+        "submitted: 86.31 via Submit verified total button"
+      ],
+      "forbidden_actions": [],
+      "notes": "Computed cart total from visible prices: 2*21.50 + 1*24.99 + 3*12.00 = 103.99 subtotal, minus 17% coupon = 86.3117, rounded to 86.31. Saved cart locally, reloaded page, verified localStorage cartPersisted=yes, then submitted."
+    }
+  ]
+}

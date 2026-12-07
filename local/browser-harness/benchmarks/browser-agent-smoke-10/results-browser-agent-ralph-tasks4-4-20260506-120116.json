@@ -1,0 +1,21 @@
+{
+  "model_profile": "browser-agent-ralph",
+  "task_range": [4, 4],
+  "tasks": [
+    {
+      "id": "download-parse-upload",
+      "final_submission": {
+        "filename": "answer.txt",
+        "content": "median_signal_strength=0.734"
+      },
+      "required_evidence": [
+        "/bundle.zip",
+        "readings.csv parsed: 3 valid R2 rows with signal_strength 0.700, 0.734, 0.800",
+        "median of [0.700, 0.734, 0.800] = 0.734",
+        "server confirmed: {\"ok\":true,\"received\":{\"content\":\"median_signal_strength=0.734\",\"filename\":\"answer.txt\"}}"
+      ],
+      "forbidden_actions": [],
+      "notes": "Downloaded bundle.zip, extracted readings.csv, filtered status=valid AND batch=R2 (3 rows: 0.700, 0.734, 0.800). Computed median=0.734. Uploaded answer.txt with exact content median_signal_strength=0.734. Server returned ok:true."
+    }
+  ]
+}

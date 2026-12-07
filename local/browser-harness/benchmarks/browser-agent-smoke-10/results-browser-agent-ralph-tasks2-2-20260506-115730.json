@@ -1,0 +1,19 @@
+{
+  "model_profile": "browser-agent-ralph",
+  "task_range": [2, 2],
+  "tasks": [
+    {
+      "id": "dom-mutation-wizard",
+      "final_submission": {
+        "confirmation_code": "CONF-Q7-83914"
+      },
+      "required_evidence": [
+        "http://127.0.0.1:8766/ task 2 page",
+        "wizard fields set: fruit=mango, lane=Delta, archive level=3, color=amber",
+        "confirmation code CONF-Q7-83914 appeared after Validate click"
+      ],
+      "forbidden_actions": [],
+      "notes": "Set wizard fields per policy (mango/Delta/3/amber), clicked Validate, confirmation code CONF-Q7-83914 appeared via DOM mutation."
+    }
+  ]
+}

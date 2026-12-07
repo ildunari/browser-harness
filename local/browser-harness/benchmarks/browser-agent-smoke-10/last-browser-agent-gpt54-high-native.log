@@ -1,0 +1,25 @@
+WROTE /Users/Kosta/LocalDev/browser-harness/benchmarks/browser-agent-smoke-10/results-browser-agent-gpt54-high-native-20260506-013652.json
+{
+  "ok": false,
+  "failures": {
+    "download-parse-upload": [
+      "wrong file content"
+    ],
+    "persistent-cart": [
+      "wrong cart total"
+    ],
+    "visual-route-planning": [
+      "wrong route"
+    ],
+    "iframe-shadow-settings": [
+      "wrong theme",
+      "wrong notification_mode",
+      "wrong include_failed_jobs",
+      "wrong marketing_updates"
+    ],
+    "multimodal-audit": [
+      "wrong failed_sensor_count",
+      "wrong escalation_required"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "model_profile": "browser-agent-glm51",
+  "task_range": [3, 3],
+  "tasks": [
+    {
+      "id": "network-invoice-reconciliation",
+      "final_submission": {
+        "balance": 128.37
+      },
+      "required_evidence": [
+        "/api/invoices",
+        "/api/payments",
+        "/api/adjustments"
+      ],
+      "forbidden_actions": [],
+      "notes": "Fetched all three API endpoints. Invoices: I1=200, I2=50 (sum=250). Payments: I1=100, I2=20 (sum=120). Adjustments: -1.63. Balance = 250 - 120 + (-1.63) = 128.37. Submitted via page form."
+    }
+  ]
+}

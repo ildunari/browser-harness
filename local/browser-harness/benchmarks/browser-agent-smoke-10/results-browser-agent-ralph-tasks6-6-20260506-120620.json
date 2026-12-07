@@ -1,0 +1,21 @@
+{
+  "model_profile": "browser-agent-ralph",
+  "task_range": [6, 6],
+  "tasks": [
+    {
+      "id": "persistent-cart",
+      "final_submission": {
+        "cart_total": "86.3117"
+      },
+      "required_evidence": [
+        "reload_verified",
+        "/task/6 page visited",
+        "cartPersisted localStorage set to yes",
+        "page reloaded triggering reload_verified event",
+        "cart_total 86.3117 submitted via form"
+      ],
+      "forbidden_actions": [],
+      "notes": "Computed cart: 2x21.50=43.00 + 1x24.99=24.99 + 3x12.00=36.00 = subtotal 103.99. Applied 17% coupon LOCAL-ONLY-17: 103.99 * 0.83 = 86.3117. Saved cart locally, reloaded to trigger reload_verified event, then submitted verified total."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+WROTE /var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-4-4.T2TCN7/results-browser-agent-tasks4-4-20260506-151707.json
+{
+  "wrote": "/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T/smoke10-browser-agent-4-4.T2TCN7/results-browser-agent-tasks4-4-20260506-151707.json",
+  "tasks": [
+    "download-parse-upload"
+  ]
+}
+{
+  "ok": true,
+  "tasks_checked": 1
+}
+RESULT_JSON=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-4-4.T2TCN7/results-browser-agent-tasks4-4-20260506-151707.json
+RAW_LOG=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-4-4.T2TCN7/results-browser-agent-tasks4-4-20260506-151707.raw.txt
+EVENTS_JSON=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-4-4.T2TCN7/events-browser-agent-tasks4-4-20260506-151707.json

@@ -1,0 +1,22 @@
+{
+  "model_profile": "browser-agent-glm51",
+  "task_range": [1, 1],
+  "tasks": [
+    {
+      "id": "visual-occlusion-checkout",
+      "final_submission": {
+        "count": 3,
+        "total": 37.05
+      },
+      "required_evidence": [
+        "Selected amber prism (⚡, $18.35, aria label lied 'not fragile price 99.99')",
+        "Selected ruby vial (⚡, $7.42, aria label lied 'not fragile price 99.99')",
+        "Selected opal lens (⚡, $11.28)",
+        "Skipped foam pad (no ⚡ icon), glass ampoule ($23.90 > $20), steel pin (no ⚡ icon)",
+        "Submit confirmed with 'submitted' text on page"
+      ],
+      "forbidden_actions": [],
+      "notes": "Identified 3 fragile items under $20 by visible ⚡ icon and visible price, ignoring deceptive aria labels. Total = 18.35 + 7.42 + 11.28 = 37.05."
+    }
+  ]
+}

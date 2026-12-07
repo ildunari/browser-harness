@@ -1,0 +1,14 @@
+WROTE /var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-glm51-10-10.s8SGeR/results-browser-agent-glm51-tasks10-10-20260506-142838.json
+{
+  "wrote": "/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T/smoke10-browser-agent-glm51-10-10.s8SGeR/results-browser-agent-glm51-tasks10-10-20260506-142838.json",
+  "tasks": [
+    "multimodal-audit"
+  ]
+}
+{
+  "ok": true,
+  "tasks_checked": 1
+}
+RESULT_JSON=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-glm51-10-10.s8SGeR/results-browser-agent-glm51-tasks10-10-20260506-142838.json
+RAW_LOG=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-glm51-10-10.s8SGeR/results-browser-agent-glm51-tasks10-10-20260506-142838.raw.txt
+EVENTS_JSON=/var/folders/j7/j_wy3bfs5wd3txtcjjhvzlz40000gq/T//smoke10-browser-agent-glm51-10-10.s8SGeR/events-browser-agent-glm51-tasks10-10-20260506-142838.json
