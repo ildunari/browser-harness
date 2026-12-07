@@ -1,0 +1,3 @@
+{"profile": "browser-agent", "exit_code": 1, "seconds": 319.89, "result_path": "/Users/Kosta/LocalDev/browser-harness/benchmarks/browser-agent-smoke-10/results-browser-agent-20260506-010339.json", "log": "last-browser-agent.log"}
+{"profile": "browser-agent-fast", "exit_code": 1, "seconds": 269.74, "result_path": "/Users/Kosta/LocalDev/browser-harness/benchmarks/browser-agent-smoke-10/results-browser-agent-fast-20260506-010859.json", "log": "last-browser-agent-fast.log"}
+{"profile": "browser-agent-gpt54-medium-native", "exit_code": 1, "seconds": 375.93, "result_path": "/Users/Kosta/LocalDev/browser-harness/benchmarks/browser-agent-smoke-10/results-browser-agent-gpt54-medium-native-20260506-011329.json", "log": "last-browser-agent-gpt54-medium-native.log"}

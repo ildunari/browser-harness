@@ -1,0 +1,24 @@
+{
+  "model_profile": "browser-agent-ralph",
+  "task_range": [8, 8],
+  "tasks": [
+    {
+      "id": "iframe-shadow-settings",
+      "final_submission": {
+        "theme": "high contrast",
+        "notification_mode": "digest",
+        "include_failed_jobs": true,
+        "marketing_updates": false
+      },
+      "required_evidence": [
+        "iframe real controls: mode select set to digest via JS on iframe contentDocument",
+        "shadow DOM theme-box select set to high contrast via shadowRoot.getElementById",
+        "iframe checkboxes: include_failed_jobs checked=true, marketing_updates checked=false",
+        "save clicked, page confirmed JSON output matching all four values",
+        "decoy notification mode dropdown outside iframe was ignored"
+      ],
+      "forbidden_actions": [],
+      "notes": "Page had decoy 'Decoy notification mode' select outside iframe. Real notification mode was inside iframe as 'mode' select. Theme was in a shadow DOM on <theme-box> custom element. All real controls set via JS + save confirmed."
+    }
+  ]
+}

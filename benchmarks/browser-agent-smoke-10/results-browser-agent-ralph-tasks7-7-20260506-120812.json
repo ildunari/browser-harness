@@ -1,0 +1,21 @@
+{
+  "model_profile": "browser-agent-ralph",
+  "task_range": [7, 7],
+  "tasks": [
+    {
+      "id": "visual-route-planning",
+      "final_submission": {
+        "route": "S-4-7-9-C"
+      },
+      "required_evidence": [
+        "svg_text_nodes: S(10,30), 4(120,70), 7(250,90), 9(360,150), Dock C(430,210)",
+        "white_edges: S->4, 4->7, 7->9, 9->Dock C",
+        "red_hazard_rect at (150,130) 120x30",
+        "gray_blocked_line from (40,200) to (300,200) dasharray=5",
+        "route submitted: S-4-7-9-C"
+      ],
+      "forbidden_actions": [],
+      "notes": "Extracted SVG nodes and edges via DOM inspection. White edges form single valid path S->4->7->9->Dock C. Red hazard zone and gray blocked aisle avoided. Submitted canonical route string S-4-7-9-C."
+    }
+  ]
+}

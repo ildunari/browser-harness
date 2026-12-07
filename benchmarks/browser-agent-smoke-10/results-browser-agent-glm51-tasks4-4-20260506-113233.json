@@ -1,0 +1,20 @@
+{
+  "model_profile": "browser-agent-glm51",
+  "task_range": [4, 4],
+  "tasks": [
+    {
+      "id": "download-parse-upload",
+      "final_submission": {
+        "filename": "answer.txt",
+        "content": "median_signal_strength=0.734"
+      },
+      "required_evidence": [
+        "downloaded bundle.zip from /bundle.zip",
+        "parsed readings.csv: valid R2 rows = [0.700, 0.734, 0.800], median = 0.734",
+        "submitted via POST /submit/download-parse-upload, server confirmed ok:true"
+      ],
+      "forbidden_actions": [],
+      "notes": "Filtered readings.csv for status=valid AND batch=R2, got 3 values. Median of 0.700, 0.734, 0.800 is 0.734. Uploaded answer.txt with exact content median_signal_strength=0.734. Server accepted."
+    }
+  ]
+}

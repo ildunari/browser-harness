@@ -1,0 +1,24 @@
+{
+  "model_profile": "browser-agent-glm51",
+  "task_range": [6, 6],
+  "tasks": [
+    {
+      "id": "persistent-cart",
+      "final_submission": {
+        "cart_total": "86.31"
+      },
+      "required_evidence": [
+        "reload_verified",
+        "Prices: Water filter M $21.50 x2 = $43.00, Thermal blanket orange $24.99 x1 = $24.99, Battery pack 10k $12.00 x3 = $36.00",
+        "Subtotal = $103.99",
+        "Coupon LOCAL-ONLY-17: subtract 17% = $17.6783",
+        "Total = $103.99 - $17.6783 = $86.3117 ≈ $86.31",
+        "localStorage cartPersisted=yes confirmed",
+        "Server event log shows reload_verified event",
+        "Server submission confirmed cart_total=86.31"
+      ],
+      "forbidden_actions": [],
+      "notes": "Computed total from listed prices and quantities: 2x21.50 + 1x24.99 + 3x12.00 = 103.99 subtotal. Applied 17% coupon = 103.99 * 0.83 = 86.3117, rounded to 86.31. Saved cart locally, reloaded page (triggering reload_verified event), then submitted."
+    }
+  ]
+}

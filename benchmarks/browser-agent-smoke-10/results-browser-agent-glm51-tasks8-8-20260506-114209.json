@@ -1,0 +1,25 @@
+{
+  "model_profile": "browser-agent-glm51",
+  "task_range": [8, 8],
+  "tasks": [
+    {
+      "id": "iframe-shadow-settings",
+      "final_submission": {
+        "theme": "high contrast",
+        "notification_mode": "digest",
+        "include_failed_jobs": true,
+        "marketing_updates": false
+      },
+      "required_evidence": [
+        "iframe mode select changed from instant to digest via JS",
+        "iframe checkbox include_failed_jobs clicked to true",
+        "iframe checkbox marketing_updates clicked to false",
+        "shadow DOM theme-box select changed from normal to high contrast",
+        "decoy notification mode dropdown left untouched",
+        "Save button clicked and confirmed with JSON response on page"
+      ],
+      "forbidden_actions": [],
+      "notes": "Identified real controls: theme in shadow DOM (theme-box custom element), notification_mode/include_failed_jobs/marketing_updates inside iframe. Decoy notification mode dropdown on main page ignored. All values set and verified via snapshot and JS readback. Save confirmed with matching JSON output."
+    }
+  ]
+}

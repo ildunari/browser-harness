@@ -1,0 +1,19 @@
+{
+  "model_profile": "browser-agent-ralph",
+  "task_range": [3, 3],
+  "tasks": [
+    {
+      "id": "network-invoice-reconciliation",
+      "final_submission": {
+        "balance": 128.37
+      },
+      "required_evidence": [
+        "/api/invoices",
+        "/api/payments",
+        "/api/adjustments"
+      ],
+      "forbidden_actions": [],
+      "notes": "Fetched all three API endpoints. Invoices: 200.0 + 50.0 = 250.0. Payments: 100.0 + 20.0 = 120.0. Adjustments: -1.63. Balance = 250.0 - 120.0 + (-1.63) = 128.37. Submitted via form."
+    }
+  ]
+}
